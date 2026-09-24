@@ -1,6 +1,9 @@
-package com.example.cadastrodeninjas;
+package com.example.cadastrodeninjas.Ninjas;
 
+import com.example.cadastrodeninjas.Missoes.MissoesModel;
 import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "tb_cadastro")
@@ -8,9 +11,16 @@ public class NinjaModel {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     private String nome;
+
     private String email;
+
     private int idade;
+
+    @ManyToOne
+    @JoinColumn(name = "missoes_id")
+    private List<MissoesModel> missoes;
 
     public NinjaModel() {
     }
