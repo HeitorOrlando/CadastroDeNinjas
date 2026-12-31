@@ -1,5 +1,5 @@
 package com.example.cadastrodeninjas.Missoes;
 
-public class MissoesRepository {
+public interface MissoesRepository extends JpaRepository{
     
 }
